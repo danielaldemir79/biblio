@@ -6,3 +6,8 @@ article{
   cursor: pointer;
   
 }
+
+main>nav{
+  display: flex;
+  flex-direction: column;
+}

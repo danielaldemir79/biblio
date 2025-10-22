@@ -1,9 +1,17 @@
+import { bookMenu } from "../books.js";
 
-export function ourBooks() {
+
+export async function ourBooks() {
+
+  
+  const menuHTML = await bookMenu();
+
   return `
     <h2>Our Books</h2>
     <nav>
-      <a href="#Aviator">The Mysterious Aviator (aka So Disdained)</a>
+      <a href="#aviator">The Mysterious Aviator (aka So Disdained)</a> 
+      
+      ${menuHTML} 
 
     </nav>
   `;

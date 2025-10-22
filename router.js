@@ -3,7 +3,7 @@ import { home } from "./pages/home.js";            //importerar home funktionen 
 import { ourBooks } from "./pages/our-books.js";   //importerar ourBooks funktionen från our-books.js
 import { aviator } from "./pages/books/aviator.js";     //importerar aviator funktionen från aviator.js
 
-function router(){
+async function router(){
 
   console.log("routing..." + location.hash);
 
@@ -14,9 +14,9 @@ function router(){
        document.querySelector("main").innerHTML = home();     //anropar home funktionen från home.js  
       break;
     case "our-books":
-      document.querySelector("main").innerHTML = ourBooks();  //anropar ourBooks funktionen från our-books.js
+      document.querySelector("main").innerHTML = await ourBooks(); //anropar ourBooks funktionen från our-books.js
       break;
-    case "Aviator":
+    case "aviator":
       document.querySelector("main").innerHTML = aviator();  //anropar aviator funktionen från aviator.js
       break;
     default:
@@ -30,8 +30,8 @@ function router(){
 }
 
 
-router();
+router(); 
 //window.onload = router; (samma som ovan.) 
 
 
-window.onhashchange = router;
+window.onhashchange = router;  //anropar router funktionen när URL hash ändras.
