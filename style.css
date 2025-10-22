@@ -1,0 +1,8 @@
+article{
+  display: flex;
+}
+
+.play-pause-symbol{
+  cursor: pointer;
+  
+}

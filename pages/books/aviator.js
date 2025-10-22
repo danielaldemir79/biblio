@@ -1,0 +1,43 @@
+import { play } from '../../player.js';
+window.play = play;  //gör play funktionen globalt tillgänglig i webbläsaren.
+
+
+export function aviator() {
+  return `
+
+    <article>
+      <section>
+
+        <h3>The Mysterious Aviator (aka So Disdained)</h3>
+        <h4>by Nevil Shute</h4>
+
+        <img src="../IMG/mysterious_aviator_2510.jpg" alt="Book cover of The Mysterious Aviator">
+
+        <p>
+          "The Mysterious Aviator," also known as "So Disdained," is a thrilling novel by American author John Galsworthy." 
+        </p>
+      </section>
+      <section>
+        <h4>Chapters</h4>
+        <ul>
+          <li>
+            00 - Preface <span class="play-pause-symbol material-symbols-outlined" data-file="https://archive.org/download/mysteriousaviator_2510_librivox/mysteriousaviator_00_shute_128kb.mp3" onclick="play(this)">play_arrow</span>
+          </li>
+          <li>
+            01 - Chapter 1, Part 1 <span class="play-pause-symbol material-symbols-outlined" data-file="https://archive.org/download/mysteriousaviator_2510_librivox/mysteriousaviator_01_shute_128kb.mp3" onclick="play(this)">play_arrow</span>
+          </li>
+          <li>
+            02 - Chapter 1, Part 2 <span class="play-pause-symbol material-symbols-outlined" data-file="https://archive.org/download/mysteriousaviator_2510_librivox/mysteriousaviator_02_shute_128kb.mp3" onclick="play(this)">play_arrow</span>
+          </li>
+          <li>
+            03 - Chapter 2 <span class="play-pause-symbol material-symbols-outlined" data-file="https://archive.org/download/mysteriousaviator_2510_librivox/mysteriousaviator_03_shute_128kb.mp3" onclick="play(this)">play_arrow</span>
+          </li>
+          
+        </ul>
+      </section>
+
+    </article>
+    
+  `;
+
+}
