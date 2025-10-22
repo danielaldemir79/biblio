@@ -2,7 +2,11 @@ import { play } from '../../player.js';
 window.play = play;  //gör play funktionen globalt tillgänglig i webbläsaren.
 
 
-export function aviator() {
+export function aviator() {   //exporterar aviator funktionen så att den kan importeras i router.js. Html koden här nedan returnerar en artikel med information om boken "The Mysterious Aviator".
+  //Vi använder oss av google fonts i span taggarna för att visa play och pause ikonerna.
+  //data-file attributet i span taggarna innehåller länkar till ljudfilerna för respektive kapitel.
+  //onclick attributet anropar play funktionen i player.js när användaren klickar på play ikonen.
+  
   return `
 
     <article>

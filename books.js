@@ -12,11 +12,12 @@ export async function bookMenu()
 
   let html = '';
 
-  for(let book of books){
+  for(let book of books){ //loopar igenom varje bok i books arrayen
     
     html += `<a href="${book.link}">${book.title} by ${book.author}</a>`;
+    //skapar en länk för varje bok med titel och författare, och lägger till den i html strängen.
   
   }
 
-  return html;
+  return html; //returnerar den genererade HTML koden för bokmenyn.
 }
