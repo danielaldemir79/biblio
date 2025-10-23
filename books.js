@@ -4,9 +4,10 @@ export async function bookMenu()
 {
 
   const response = await fetch('/data/books.json'); //fetch anropar en resurs (här books.json) och returnerar ett löfte (promise) om filen finns. Hämtar filen.
-  const books = await response.json();               //väntar på att fetch löftet ska lösas och konverterar sedan svaret till JSON-format.
 
-  console.log(books);
+  const books = await response.json();
+  //väntar på att fetch löftet ska lösas och konverterar sedan svaret till JSON-format.
+
 
   //Skapa en meny av böcker som finns i json filen
 

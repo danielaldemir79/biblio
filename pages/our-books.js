@@ -4,17 +4,20 @@ import { bookMenu } from "../books.js"; //importerar bookMenu funktionen från b
 export async function ourBooks() { //exporterar ourBooks funktionen så att den kan importeras i router.js.
 
 
-  const menuHTML = await bookMenu(); //anropar bookMenu funktionen för att få HTML koden för bokmenyn.
+  const menuHTML = await bookMenu();
+  //anropar bookMenu funktionen för att få HTML koden för bokmenyn.
 
 
   // returnerar HTML koden för "Our Books". Innehåller en länk till aviator sidan samt bokmenyn genererad från books.js.
   return `
+  <div class = "our-books">
     <h2>Our Books</h2>
-    <nav>
+    <nav class = "books">
       <a href="#aviator">The Mysterious Aviator (aka So Disdained)</a> 
       
       ${menuHTML} 
 
     </nav>
+  </div>
   `;
 }

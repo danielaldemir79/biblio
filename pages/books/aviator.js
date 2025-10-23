@@ -6,11 +6,11 @@ export function aviator() {   //exporterar aviator funktionen så att den kan im
   //Vi använder oss av google fonts i span taggarna för att visa play och pause ikonerna.
   //data-file attributet i span taggarna innehåller länkar till ljudfilerna för respektive kapitel.
   //onclick attributet anropar play funktionen i player.js när användaren klickar på play ikonen.
-  
+
   return `
 
-    <article>
-      <section>
+    <article class = "thisBook">
+      <section class = "bookInfo">
 
         <h3>The Mysterious Aviator (aka So Disdained)</h3>
         <h4>by Nevil Shute</h4>
@@ -21,7 +21,7 @@ export function aviator() {   //exporterar aviator funktionen så att den kan im
           "The Mysterious Aviator," also known as "So Disdained," is a thrilling novel by American author John Galsworthy." 
         </p>
       </section>
-      <section>
+      <section class = "Chapters">
         <h4>Chapters</h4>
         <ul>
           <li>

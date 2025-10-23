@@ -1,22 +1,57 @@
-const player = new Audio();  //skapar en ny Audio objekt för att spela upp ljudfiler.
-let playing = false; //spårar om ljud spelas upp eller inte.
+const player = new Audio();
+//skapar en ny Audio objekt för att spela upp ljudfiler.
 
-export function play(element) { //exporterar play funktionen så att den kan användas i andra moduler, t.ex. aviator.js
-  const url = element.dataset.file; //hämtar ljudfilens URL från data-file attributet i det klickade elementet.
+let currentPlayingElement = null;
+//håller koll på vilket element som för närvarande spelar
 
-  if (!playing) { //om inget ljud spelas upp för tillfället
-    
-    player.src = url; //sätter ljudkällan till den valda filens URL.
-    player.play();  //startar uppspelningen av ljudfilen.
-    playing = true; //uppdaterar playing variabeln till true.
-    element.textContent = "pause";      //ändrar ikonen till paus enligt google icons
+let currentPlayingUrl = null;
+//håller koll på vilken URL som spelas (överlever sidbyten)
 
-  } else {
-    
-    player.pause(); //pausar uppspelningen av ljudfilen.
-    playing = false;  //uppdaterar playing variabeln till false.
-    element.textContent = "play_arrow"; //ändrar ikonen till play enligt google icons
+export function play(element) {
+  //exporterar play funktionen så att den kan användas i andra moduler, t.ex. aviator.js
 
+  const url = element.dataset.file;
+  //hämtar ljudfilens URL från data-file attributet i det klickade elementet.
+
+  // Om det redan spelas något OCH det är samma element - pausa
+  if (currentPlayingElement === element && !player.paused) {
+    player.pause();
+    element.textContent = "play_arrow";
+    currentPlayingElement = null;
+    currentPlayingUrl = null;
+    return;
   }
-  
+
+  // Återställ föregående play-ikon (om det finns någon)
+  if (currentPlayingElement && currentPlayingElement !== element) {
+    currentPlayingElement.textContent = "play_arrow";
+  }
+
+  // Spela ny fil
+  player.src = url;
+  player.play();
+  element.textContent = "pause";
+  currentPlayingElement = element;
+  currentPlayingUrl = url;
+
+  // Lyssna på när låten är slut
+  player.onended = function () {
+    if (currentPlayingElement) {
+      currentPlayingElement.textContent = "play_arrow";
+      currentPlayingElement = null;
+      currentPlayingUrl = null;
+    }
+  };
+}
+
+// Funktion som körs när en ny sida laddas för att återställa ikoner
+export function updatePageIcons() {
+  if (currentPlayingUrl) {
+    // Hitta elementet som spelar den aktuella URL:en
+    const playingElement = document.querySelector(`[data-file="${currentPlayingUrl}"]`);
+    if (playingElement) {
+      playingElement.textContent = player.paused ? "play_arrow" : "pause";
+      currentPlayingElement = playingElement;
+    }
+  }
 }

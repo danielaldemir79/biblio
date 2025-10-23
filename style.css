@@ -1,13 +1,186 @@
-article{
+article {
   display: flex;
 }
 
-.play-pause-symbol{
+.play-pause-symbol {
   cursor: pointer;
+
+}
+
+main>nav {
+  display: flex;
+  flex-direction: column;
+}
+
+header {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  background-color: black;
+}
+
+.rubrik {
+  font-size: 5.5rem;
+  color: white;
+
+}
+
+.home {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  min-height: 100vh;
+}
+
+.welcomme-header {
+  font-size: 4rem;
+  margin-bottom: 5rem;
+}
+
+.links {
+  display: flex;
+  gap: 70px;
+  font-size: 3rem;
+  margin-bottom: 5rem;
+}
+
+.links a {
+  text-decoration: none;
+  color: red;
+  font-weight: bold;
+}
+
+.links a:hover {
+  color: yellow;
+}
+
+.main {
+  background-image: url('IMG/Audiobooks.jpg');
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
+  min-height: 100vh;
+}
+
+.our-books {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  min-height: 100vh;
+  font-size: 4rem;
+  margin-bottom: 2rem;
+}
+
+.books {
+  display: flex;
+  flex-direction: column;
+  font-size: 1.2rem;
+  gap: 130px;
+  align-items: center;
+  margin-bottom: 8rem;
+}
+
+.books a {
+  text-decoration: none;
+  color: white;
+  font-weight: bold;
+  background-color: red;
+
+}
+
+.books a:hover {
+  color: black;
+}
+
+.thisBook {
+  display: flex;
+  min-height: 100vh;
+  padding: 2rem;
+  gap: 2rem;
+  justify-content: space-between;
+}
+
+/* Vänster sida - bokinformation */
+.bookInfo {
+  flex: 3;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  padding-right: 5rem;
+  padding-left: 25rem;
+}
+
+.bookInfo h3 {
+  font-size: 2.5rem;
+  margin-bottom: 0.5rem;
+  color: #333;
+  padding-top: 8rem;
+}
+
+.bookInfo h4 {
+  font-size: 1.5rem;
+  color: #666;
+  margin-bottom: 1rem;
+}
+
+.bookInfo img {
+  max-width: 300px;
+  max-height: 400px;
+  margin-bottom: 0rem;
+  border-radius: 8px;
+  box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+  padding-top: 4rem;
+}
+
+.bookInfo p {
+  max-width: 600px;
+  line-height: 1.6;
+  color: #020202;
+  font-size: 1.1rem;
+  margin-bottom: 17rem;
+  font-weight: bold;
   
 }
 
-main>nav{
+/* Höger sida - kapitellista */
+.Chapters {
+  flex: 1;
+  padding: 2rem;
+  min-width: 300px;
+  max-width: 350px;
+  align-self: flex-start;
+  margin-top: 3rem;
+}
+
+.Chapters h4 {
+  font-size: 1.8rem;
+  margin-bottom: 1.9rem;
+  color: #333;
+  text-align: center;
+}
+
+.Chapters ul {
+  list-style: none;
+  padding: 0;
+}
+
+.Chapters li {
+  padding: 0.8rem;
+  margin-bottom: 0.5rem;
+  color: white;
+  background-color: red;
+  border-radius: 6px;
   display: flex;
-  flex-direction: column;
+  justify-content: space-between;
+  align-items: center;
+  transition: background-color 0.3s;
+}
+
+.Chapters li:hover {
+  background-color: #020202;
 }
